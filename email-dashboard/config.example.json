@@ -1,0 +1,17 @@
+{
+  "email": {
+    "enabled": false,
+    "mode": "mock",
+    "host": "imap.example.com",
+    "port": 993,
+    "secure": true,
+    "user": "you@example.com",
+    "password": "your-app-password",
+    "folder": "INBOX"
+  },
+  "anthropic": {
+    "enabled": false,
+    "apiKey": "sk-ant-...",
+    "model": "claude-sonnet-4-6"
+  }
+}

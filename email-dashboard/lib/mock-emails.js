@@ -1,0 +1,88 @@
+// The 12 sample emails, used whenever the email integration is off or in mock mode.
+// This is the "pull mock data" source.
+module.exports = [
+  {
+    id: 1,
+    from: 'sandra.berger@gmx.de',
+    subject: 'Frage zum Termin nächste Woche',
+    body: 'Hallo, können wir unseren Termin am Dienstag auf 15 Uhr verschieben? Passt es bei Ihnen? Danke!',
+    date: '2026-06-16T08:12:00Z',
+  },
+  {
+    id: 2,
+    from: 'billing@notion.so',
+    subject: 'Your Notion invoice is ready',
+    body: 'Your invoice for June (29.00 EUR) is attached. Thank you for your subscription.',
+    date: '2026-06-16T07:55:00Z',
+  },
+  {
+    id: 3,
+    from: 'newsletter@t3n.de',
+    subject: 'Die 10 wichtigsten KI-Tools im Juni',
+    body: 'Diese Woche im Newsletter: neue Tools, Trends und ein Deep Dive. Jetzt lesen.',
+    date: '2026-06-16T06:30:00Z',
+  },
+  {
+    id: 4,
+    from: 'dr.hoffmann@praxis-hoffmann.de',
+    subject: 'Ihre Laborergebnisse',
+    body: 'Sehr geehrte Frau Klein, Ihre Blutwerte liegen vor. Bitte vereinbaren Sie einen Termin zur Besprechung der Diagnose.',
+    date: '2026-06-15T16:40:00Z',
+  },
+  {
+    id: 5,
+    from: 'm.schulz@steuerkanzlei-schulz.de',
+    subject: 'Unterlagen für die Steuererklärung 2025',
+    body: 'Bitte senden Sie mir die fehlenden Belege bis Ende der Woche, damit wir fristgerecht einreichen können.',
+    date: '2026-06-15T14:05:00Z',
+  },
+  {
+    id: 6,
+    from: 'thomas.weber@weber-bau.de',
+    subject: 'Angebot für das Projekt',
+    body: 'Guten Tag, könnten Sie mir ein Angebot für die Beratung zusenden? Wir würden gern im Juli starten.',
+    date: '2026-06-15T11:20:00Z',
+  },
+  {
+    id: 7,
+    from: 'info@fitnessfirst.de',
+    subject: '30% Rabatt nur diese Woche',
+    body: 'Sichern Sie sich jetzt Ihre Mitgliedschaft mit 30% Rabatt. Angebot endet Sonntag.',
+    date: '2026-06-15T09:00:00Z',
+  },
+  {
+    id: 8,
+    from: 'rechtsanwalt@kanzlei-meier.de',
+    subject: 'Vertraulich, Ihre Scheidungssache',
+    body: 'Sehr geehrte Frau Klein, anbei der Entwurf der Scheidungsvereinbarung zur Durchsicht. Bitte um Rückmeldung.',
+    date: '2026-06-14T18:30:00Z',
+  },
+  {
+    id: 9,
+    from: 'julia.k@gmail.com',
+    subject: 'Kaffee nächste Woche?',
+    body: 'Hey, lange nicht gesehen! Hast du nächste Woche mal Zeit für einen Kaffee? Würde mich freuen.',
+    date: '2026-06-14T13:15:00Z',
+  },
+  {
+    id: 10,
+    from: 'accounts@aws.amazon.com',
+    subject: 'Your AWS bill for May',
+    body: 'Your total charges for May were 142.30 USD. View your invoice in the billing console.',
+    date: '2026-06-14T05:00:00Z',
+  },
+  {
+    id: 11,
+    from: 'unknown-sender-92@mail.ru',
+    subject: 'Re: your package delivery',
+    body: 'Click here to confirm your delivery details and pay the outstanding 2.99 fee.',
+    date: '2026-06-13T22:47:00Z',
+  },
+  {
+    id: 12,
+    from: 'petra.lang@lang-consulting.de',
+    subject: 'Hallo,',
+    body: 'kurze Frage, melde mich später nochmal genauer. Danke!',
+    date: '2026-06-13T19:05:00Z',
+  },
+];

@@ -1,0 +1,15 @@
+{
+  "name": "email-triage-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard for the email-triage skill: pull mail (mock or IMAP), classify, lock sensitive mail, and prepare draft replies via the Claude API. Never sends.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "imapflow": "^1.0.171"
+  }
+}

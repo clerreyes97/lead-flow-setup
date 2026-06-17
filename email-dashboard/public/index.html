@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inbox Triage</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo"><span class="ic" data-ic="mail"></span></span>
+        <span class="brand-text">
+          <span class="brand-name">Inbox Triage</span>
+          <span class="brand-sub">Privacy-first · never sends</span>
+        </span>
+      </div>
+
+      <button id="pullBtn" class="btn btn-primary btn-block"><span class="ic" data-ic="refresh"></span><span>Pull emails</span></button>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-f="all"><span class="ic" data-ic="inbox"></span><span class="nav-label">All mail</span><span class="nav-count" id="c-all">0</span></button>
+        <button class="nav-item" data-f="review"><span class="ic" data-ic="alert"></span><span class="nav-label">Needs review</span><span class="nav-count" id="c-review">0</span></button>
+        <button class="nav-item" data-f="draft"><span class="ic" data-ic="edit"></span><span class="nav-label">Drafts ready</span><span class="nav-count" id="c-draft">0</span></button>
+        <button class="nav-item" data-f="locked"><span class="ic" data-ic="lock"></span><span class="nav-label">Locked</span><span class="nav-count" id="c-locked">0</span></button>
+        <button class="nav-item" data-f="none"><span class="ic" data-ic="minus"></span><span class="nav-label">No action</span><span class="nav-count" id="c-none">0</span></button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-f="handled"><span class="ic" data-ic="check"></span><span class="nav-label">Handled</span><span class="nav-count" id="c-handled">0</span></button>
+        <button class="nav-item" data-f="sent"><span class="ic" data-ic="send"></span><span class="nav-label">Sent</span><span class="nav-count" id="c-sent">0</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button id="memoryBtn" class="btn btn-ghost btn-block"><span class="ic" data-ic="bulb"></span><span>What I've learned</span></button>
+        <div class="foot-row">
+          <button id="themeBtn" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode"><span class="ic" data-ic="moon"></span></button>
+          <button id="settingsBtn" class="btn btn-ghost btn-block"><span class="ic" data-ic="settings"></span><span>Settings</span></button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <header class="content-top">
+        <div class="title-wrap">
+          <h1 id="viewTitle">All mail</h1>
+          <span class="view-sub" id="viewSub"></span>
+        </div>
+        <div class="top-tools">
+          <button id="sendAllBtn" class="btn btn-primary hidden" disabled><span class="ic" data-ic="send"></span><span id="sendAllLabel">Send all approved</span></button>
+          <div class="search-box">
+            <span class="ic" data-ic="search"></span>
+            <input id="search" type="search" placeholder="Search mail  (/)" autocomplete="off" />
+          </div>
+          <div class="status-pills" id="statusPills"></div>
+        </div>
+      </header>
+
+      <div class="inbox" id="inbox">
+        <div class="list-pane">
+          <div id="list" class="list"></div>
+          <div id="listEmpty" class="pane-empty">
+            <div class="pane-empty-inner">
+              <div class="big-ic"><span class="ic" data-ic="inbox"></span></div>
+              <p class="pane-empty-title">No emails loaded</p>
+              <p class="muted">Click <strong>Pull emails</strong> to load the inbox. With no integrations configured it loads 12 sample emails.</p>
+            </div>
+          </div>
+        </div>
+        <div class="detail-pane">
+          <div class="detail-empty" id="detailEmpty">
+            <div class="detail-empty-inner">
+              <div class="big-ic"><span class="ic" data-ic="mail"></span></div>
+              <p class="detail-empty-title">Select an email</p>
+              <p class="muted">Pick a message to review its triage and draft. Use <kbd>J</kbd> / <kbd>K</kbd> to move, <kbd>Enter</kbd> to edit the draft, <kbd>E</kbd> to mark handled.</p>
+            </div>
+          </div>
+          <div class="detail-body hidden" id="detailBody"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Settings -->
+  <div id="settingsModal" class="overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Integrations</h2>
+        <button class="icon-btn" data-close aria-label="Close"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="integration">
+          <div class="integration-head">
+            <div>
+              <h3>Email (IMAP)</h3>
+              <p class="muted">Where the inbox is pulled from. Off = mock sample emails.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="emailEnabled" /><span class="slider"></span></label>
+          </div>
+          <div id="emailFields" class="fields">
+            <label>Mode
+              <select id="emailMode">
+                <option value="mock">Mock data (sample emails)</option>
+                <option value="live">Live IMAP</option>
+              </select>
+            </label>
+            <div class="field-row">
+              <label>IMAP host<input id="emailHost" placeholder="imap.example.com" /></label>
+              <label>Port<input id="emailPort" placeholder="993" /></label>
+            </div>
+            <label>Username<input id="emailUser" placeholder="you@example.com" /></label>
+            <label>Password / app password<input id="emailPassword" type="password" placeholder="••••••••" /></label>
+            <label>Folder<input id="emailFolder" placeholder="INBOX" /></label>
+          </div>
+        </div>
+
+        <div class="integration">
+          <div class="integration-head">
+            <div>
+              <h3>Anthropic (Claude)</h3>
+              <p class="muted">Real triage + drafts via the email-triage skill. Off = local mock triage.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="anthropicEnabled" /><span class="slider"></span></label>
+          </div>
+          <div id="anthropicFields" class="fields">
+            <label>API key<input id="anthropicKey" type="password" placeholder="sk-ant-..." /></label>
+            <label>Model
+              <select id="anthropicModel">
+                <option value="claude-opus-4-8">claude-opus-4-8 (most capable)</option>
+                <option value="claude-sonnet-4-6">claude-sonnet-4-6 (balanced)</option>
+                <option value="claude-haiku-4-5">claude-haiku-4-5 (fast / low cost)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="integration">
+          <div class="integration-head">
+            <div>
+              <h3>Sending</h3>
+              <p class="muted">Off = the app only prepares drafts and shows no send button (recommended). On reveals "Send all approved" — still approve-gated, and a simulated send until an outbound email integration is added.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="sendingEnabled" /><span class="slider"></span></label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span id="settingsStatus" class="muted"></span>
+        <div class="spacer"></div>
+        <button class="btn" data-close>Cancel</button>
+        <button id="saveSettings" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- What I've learned -->
+  <div id="memoryModal" class="overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2>What I've learned</h2>
+          <p class="muted" id="memorySummary"></p>
+        </div>
+        <button class="icon-btn" data-close aria-label="Close"><span class="ic" data-ic="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <h3 style="font-size:13px;margin-bottom:10px">Sender rules</h3>
+        <div id="memoryRules"></div>
+        <h3 style="font-size:13px;margin:20px 0 10px">Recent activity</h3>
+        <div id="memoryAudit"></div>
+      </div>
+      <div class="modal-foot">
+        <span class="muted">Learned from your reroutes and approvals. Delete any rule to forget it.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Send all confirmation -->
+  <div id="sendModal" class="overlay hidden">
+    <div class="modal" style="max-width:440px">
+      <div class="modal-head"><h2>Send approved drafts</h2><button class="icon-btn" data-close aria-label="Close"><span class="ic" data-ic="x"></span></button></div>
+      <div class="modal-body">
+        <p id="sendModalText" style="margin:0"></p>
+        <p class="muted" style="margin-top:10px">No outbound email is configured, so this is a <strong>simulated send</strong> — the drafts move to your Sent view. Locked and unreviewed mail is never included.</p>
+      </div>
+      <div class="modal-foot"><div class="spacer"></div><button class="btn" data-close>Cancel</button><button id="sendConfirm" class="btn btn-primary">Send all</button></div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
